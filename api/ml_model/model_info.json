@@ -1,0 +1,39 @@
+{
+  "algoritmo": "SVM",
+  "hiperparametros": {
+    "modelo__C": "1000",
+    "modelo__gamma": "0.01",
+    "preprocessamento__numericas": "StandardScaler()"
+  },
+  "acuracia_cv": 0.9641,
+  "acuracia_teste": 0.9689,
+  "f1_macro_teste": 0.9675,
+  "colunas_entrada": [
+    "Age",
+    "Height",
+    "Weight",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE",
+    "Gender",
+    "family_history_with_overweight",
+    "FAVC",
+    "CAEC",
+    "SMOKE",
+    "SCC",
+    "CALC",
+    "MTRANS"
+  ],
+  "classes": [
+    "Insufficient_Weight",
+    "Normal_Weight",
+    "Overweight_Level_I",
+    "Overweight_Level_II",
+    "Obesity_Type_I",
+    "Obesity_Type_II",
+    "Obesity_Type_III"
+  ],
+  "versao_sklearn": "1.9.1"
+}

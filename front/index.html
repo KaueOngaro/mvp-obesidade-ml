@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balança Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Balança Inteligente</h1>
+      <p>Estime o nível de obesidade a partir de dados físicos, hábitos alimentares e rotina, com um modelo de <em>machine learning</em>.</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <form id="formulario" novalidate>
+      <fieldset>
+        <legend>Sobre você</legend>
+        <div class="grade">
+          <label>Gênero
+            <select name="Gender" required>
+              <option value="Female">Feminino</option>
+              <option value="Male">Masculino</option>
+            </select>
+          </label>
+          <label>Idade (anos)
+            <input type="number" name="Age" min="14" max="61" step="1" required placeholder="14 a 61">
+          </label>
+          <label>Altura (m)
+            <input type="number" name="Height" min="1.45" max="1.98" step="0.01" required placeholder="ex.: 1.70">
+          </label>
+          <label>Peso (kg)
+            <input type="number" name="Weight" min="39" max="173" step="0.1" required placeholder="ex.: 70">
+          </label>
+          <label class="largo">Algum familiar tem ou teve sobrepeso?
+            <select name="family_history_with_overweight" required>
+              <option value="yes">Sim</option>
+              <option value="no">Não</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Alimentação</legend>
+        <div class="grade">
+          <label>Come alimentos muito calóricos com frequência?
+            <select name="FAVC" required>
+              <option value="yes">Sim</option>
+              <option value="no">Não</option>
+            </select>
+          </label>
+          <label>Come vegetais nas refeições?
+            <select name="FCVC" required data-numerico>
+              <option value="1">Nunca</option>
+              <option value="2" selected>Às vezes</option>
+              <option value="3">Sempre</option>
+            </select>
+          </label>
+          <label>Refeições principais por dia
+            <select name="NCP" required data-numerico>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">Mais de 3</option>
+            </select>
+          </label>
+          <label>Come entre as refeições?
+            <select name="CAEC" required>
+              <option value="no">Não</option>
+              <option value="Sometimes" selected>Às vezes</option>
+              <option value="Frequently">Frequentemente</option>
+              <option value="Always">Sempre</option>
+            </select>
+          </label>
+          <label>Água por dia
+            <select name="CH2O" required data-numerico>
+              <option value="1">Menos de 1 litro</option>
+              <option value="2" selected>1 a 2 litros</option>
+              <option value="3">Mais de 2 litros</option>
+            </select>
+          </label>
+          <label>Consome bebida alcoólica?
+            <select name="CALC" required>
+              <option value="no">Não</option>
+              <option value="Sometimes" selected>Às vezes</option>
+              <option value="Frequently">Frequentemente</option>
+              <option value="Always">Sempre</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Rotina</legend>
+        <div class="grade">
+          <label>Fuma?
+            <select name="SMOKE" required>
+              <option value="no">Não</option>
+              <option value="yes">Sim</option>
+            </select>
+          </label>
+          <label>Monitora as calorias que consome?
+            <select name="SCC" required>
+              <option value="no">Não</option>
+              <option value="yes">Sim</option>
+            </select>
+          </label>
+          <label>Atividade física por semana
+            <select name="FAF" required data-numerico>
+              <option value="0">Nenhuma</option>
+              <option value="1" selected>1 a 2 dias</option>
+              <option value="2">2 a 4 dias</option>
+              <option value="3">4 a 5 dias</option>
+            </select>
+          </label>
+          <label>Tempo em telas por dia
+            <select name="TUE" required data-numerico>
+              <option value="0">0 a 2 horas</option>
+              <option value="1" selected>3 a 5 horas</option>
+              <option value="2">Mais de 5 horas</option>
+            </select>
+          </label>
+          <label class="largo">Meio de transporte habitual
+            <select name="MTRANS" required>
+              <option value="Public_Transportation">Transporte público</option>
+              <option value="Automobile">Carro</option>
+              <option value="Motorbike">Moto</option>
+              <option value="Bike">Bicicleta</option>
+              <option value="Walking">A pé</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="acoes">
+        <button type="button" id="exemplo" class="secundario">Preencher exemplo</button>
+        <button type="submit" id="enviar">Classificar</button>
+      </div>
+    </form>
+
+    <aside class="painel" aria-live="polite">
+      <div id="vazio" class="vazio">
+        <p>Preencha o formulário e clique em <strong>Classificar</strong> para ver o resultado.</p>
+      </div>
+
+      <div id="resultado" hidden>
+        <p class="rotulo">Nível estimado</p>
+        <p id="classe" class="classe"></p>
+        <p class="imc">IMC calculado: <strong id="imc"></strong></p>
+        <ol id="escala" class="escala">
+          <li data-classe="Insufficient_Weight">Abaixo do peso</li>
+          <li data-classe="Normal_Weight">Peso normal</li>
+          <li data-classe="Overweight_Level_I">Sobrepeso I</li>
+          <li data-classe="Overweight_Level_II">Sobrepeso II</li>
+          <li data-classe="Obesity_Type_I">Obesidade I</li>
+          <li data-classe="Obesity_Type_II">Obesidade II</li>
+          <li data-classe="Obesity_Type_III">Obesidade III</li>
+        </ol>
+      </div>
+
+      <div id="erro" class="erro" hidden></div>
+
+      <p class="aviso">Resultado estimado por um modelo estatístico, para fins educacionais. Não substitui avaliação médica. Nenhum dado é armazenado.</p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
