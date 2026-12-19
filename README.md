@@ -6,8 +6,6 @@ A aplicação estima o **nível de obesidade** de uma pessoa (7 classes, de "Aba
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KaueOngaro/mvp-obesidade-ml/blob/main/notebook/MVP_Obesidade_ML.ipynb)
 
-**Vídeo de apresentação:** COLE_AQUI_O_LINK_DO_VIDEO
-
 ## Estrutura
 
 ```
